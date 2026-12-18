@@ -1,6 +1,6 @@
 # WaferSched-Agent
 
-**[结项研究汇报（PDF，11 页）](docs/presentations/project-closeout/WaferSched-Agent.pdf)**
+**[结项汇报（PDF，11 页）](docs/presentations/project-closeout/WaferSched-Agent.pdf)**　·　**[下载完整研究报告（Word）](https://github.com/yanq458-tech/WaferSched-Agent/raw/refs/heads/main/docs/presentations/project-closeout/单臂多腔晶圆设备故障恢复与精确重调度研究报告.docx)**
 
 ## 故障发生后，最迟可以等多久再修好？
 
@@ -16,15 +16,9 @@
 
 ### 18 个冻结快照的最终结论
 
-在同一组 16、20、24 片的模型生成快照上，**14 例得到精确的最迟修复时限，4 例证明立即修复也不可行，待定 0 例**。例如，24-h-2 在 3.875 秒修好仍有合法排程，4 秒已不可行；24-h-3 的相邻可行与不可行时刻为 17 秒、17.125 秒。14 份边界排程均已重放。[逐例时限、原始证据和离线核验命令](results/recovery/feedback-study/final-18/README.md)
+在同一组 16、20、24 片的模型生成快照上，**14 例得到精确的最迟修复时限，4 例证明立即修复也不可行，待定 0 例**。例如，24-h-2 在 3.875 秒修好仍有合法排程，4 秒已不可行；24-h-3 的相邻可行与不可行时刻为 17 秒、17.125 秒。14 份边界排程均已重放。[逐例时限、原始证据和离线核验命令](results/recovery/feedback-study/final-18/README.md) · [逐例结论（JSON）](results/recovery/feedback-study/final-18/cases.json)
 
 在这 18 例的原始限时对照中，30 秒两轮人工策略和学习型智能体都证准 12 例；1 秒首轮为 11 对 10，交换顺序后为 11 对 9。最终 18/18 包含限时对照结束后的离线证明。[原始限时结果](results/recovery/feedback-study/value-agent-002/paired.csv) · [六个高竞争实例的限时复测归档](results/recovery/feedback-study/six-case-closeout/README.md)
-
-### 结项汇报材料
-
-[19 页可编辑 PPT（18 例最终证明）](docs/presentations/project-closeout/WaferSched-Agent-18例结项终版.pptx) · [机器可读的逐例结论](results/recovery/feedback-study/final-18/cases.json)
-
-早期实验与材料保留在[历史研究记录](results/recovery/feedback-study/closeout/README.md)、[历史 17 页汇报](docs/presentations/project-closeout/WaferSched-Agent-结项汇报.pptx)和[配套历史讲稿](docs/presentations/project-closeout/WaferSched-Agent-逐页讲稿.docx)。
 
 ### 历史实验：固定工具、普通函数与 LangGraph 编排的盲测
 
@@ -38,8 +32,6 @@
 三种入口共享求解工具和验证器。1 秒首轮，两种反馈入口优先尝试达到已有上界，都比固定组合多证明了同样的 2 例。反序复测时，Agent 相对固定组合的优势缩为 1 例。**这批数据支持短预算下调整工具顺序的价值，未显示 LangGraph 编排本身比执行相同策略的普通函数多取得证明。**
 
 30 秒时，三种方法证明的是同样的 11 例：9 个中竞争快照得到精确有限边界，2 个高竞争快照通过同腔冲突判据证明即刻修复也不可行。其余 7 个高竞争快照均为 `UNKNOWN`，其中 Agent 相对固定组合有 1 例区间更紧、6 例更宽。162 次运行中有 71 次返回过调度方案；去重后的 11 份方案全部通过原模拟器的后缀和故障历史重放。[逐例结果与增退](results/recovery/feedback-study/final-holdout/instances.md) · [原始运行记录索引](results/recovery/feedback-study/final-holdout/runs.csv) · [重放审计](results/recovery/feedback-study/final-holdout/audit.json)
-
-**历史盲测汇报材料**　[20 页可编辑 PPT](docs/presentations/v1.3.0-project-review/WaferSched-Agent_v1.3.0_研究汇报.pptx) · [逐页 Word 讲稿](docs/presentations/v1.3.0-project-review/WaferSched-Agent_v1.3.0_逐页讲稿.docx)。第 17–19 页分别给出已证结论、7 个 UNKNOWN 的逐例上下界，以及 Agent 与同策略普通函数的配对结果。
 
 ### 复现这批盲测
 
@@ -90,21 +82,11 @@ python -m wafer_sched.recovery.study
 
 [输入格式、工艺条件、算法及实验复现](docs/recovery-v1.3.md) · [v1.3.0实验结果](results/recovery/v1.3.0-acceptance/summary.json)
 
-[汇报资料、数据出处与渲染说明](docs/presentations/v1.3.0-project-review/README.md) · [v1.3.0 正式 Release](https://github.com/yanq458-tech/WaferSched-Agent/releases/tag/v1.3.0)
+[v1.3.0 正式 Release](https://github.com/yanq458-tech/WaferSched-Agent/releases/tag/v1.3.0)
 
 基于事件驱动 MDP、CP-SAT、MaskablePPO 与约束反馈的多腔体晶圆传输调度研究。项目在 Semantica 工作区内开发，现已整理为独立仓库；所有调度方法共享同一个真实离散事件仿真器。
 
-当前 `main` 包含 v1.3.0 故障恢复代码、汇报材料及后续维修边界研究。各版本的原始发布代码与实验可通过历史标签查阅。
-
-## v1.2.0 历史项目研究汇报（18页，约20分钟）
-
-- [可编辑PowerPoint](docs/presentations/v1.2.0-project-review/WaferSched-Agent_v1.2.0_项目研究汇报.pptx)
-- [逐页Word讲稿](docs/presentations/v1.2.0-project-review/WaferSched-Agent_v1.2.0_逐页汇报讲稿.docx)
-- [项目技术摘要](docs/presentations/v1.2.0-project-review/项目技术摘要.md)
-- [图表、源数据、生成脚本与检查说明](docs/presentations/v1.2.0-project-review/README.md)
-
-汇报制作时的Git状态保留为历史快照；本节说明当前main整合状态。汇报严格区分阶段七
-真实DeepSeek实验和v1.2.0的离线确定性LangGraph故障恢复闭环。
+当前 `main` 包含 v1.3.0 故障恢复代码及后续维修边界研究。各版本的原始发布代码与实验可通过历史标签查阅。
 
 ## 新增：故障恢复与最迟修复时限
 
@@ -256,7 +238,7 @@ Linux 可将解释器路径改为 `.venv/bin/python`，但尚未完成该平台�
 
 新增 `wafer_sched.langgraph_agent` 以真实 LangGraph 1.2.15 StateGraph 为开源 Agent 编排主体；Semantica 子集继续提供旧研究记忆上下文。九节点反馈循环、七个有类型工具、SQLite 实验边界恢复、结构化 LLM 规划与反思、预算和独立验证已实现，数学算法与原模型不改写。
 
-原 215 项基线保持通过，当前共 239 通过、1 跳过；新增工具与恢复测试见 `tests/wafer_sched/test_langgraph_agent.py`。DeepSeek 最小请求已返回 HTTP 200，B 完成 12 轮真实自主规划和 8 轮完整有效反思；A/C 各 16 轮，44 个方案全部验证通过。B 在 F/G 本场景第 2 轮取得 63/183 秒，但 LLM 额外时间使总成本高于 A/C。真实预算阻止、反思截断及早期回退完整保存，模拟测试不算研究成果。新结果独立保存于 `results/stage7_langgraph/live-study-002/`，验收与限制见 [阶段七报告](docs/wafer_sched_stage7.md)。
+原 215 项基线保持通过，当前共 239 通过、1 跳过；新增工具与恢复测试见 `tests/wafer_sched/test_langgraph_agent.py`。DeepSeek 最小请求已返回 HTTP 200，B 完成 12 轮真实自主规划和 8 轮完整有效反思；A/C 各 16 轮，44 个方案全部验证通过。B 在 F/G 本场景第 2 轮取得 63/183 秒，但 LLM 额外时间使总成本高于 A/C。真实预算阻止、反思截断及早期回退完整保存，模拟测试不算研究成果。新结果独立保存于 `results/stage7_langgraph/live-study-002/`。
 
 安装和递进验收见 [运行说明](docs/langgraph_runbook.md)，架构及预算见 [LangGraph 架构](docs/langgraph_architecture.md)，来源和完整 MIT 许可证见 `provenance/langgraph_source.json` 与 `provenance/langgraph/LICENSE`。使用 `pip install -r requirements-langgraph-agent.lock.txt` 并重新可编辑安装当前 checkout 后运行新增 CLI；凭据仅放入被 Git 忽略的 `.env`。
 
@@ -270,14 +252,8 @@ LangGraph 1.2.15 提供有状态工作流与 SQLite 检查点，DeepSeek 提供�
 
 12 轮真实 LLM 规划、8 轮完整有效反思；三组共 44 个候选方案全部合法。F/G 最佳 Makespan 均为 63/183 秒，LLM 未提升最终解质量，总活动时间 134.137 秒，高于原 CFAR 55.419 秒及固定流程 28.005 秒。预算阻止、输出截断和真实回退均完整保存。方法与原 CSV arm 字段的对应见 [第七阶段目录](docs/stage7/README.md)。
 
-### 研究报告下载
-
-- [可编辑 Word 报告](docs/stage7/WaferSched-Agent_课程研究报告_v1.1.0.docx)
-- [最终 PDF 报告](docs/stage7/WaferSched-Agent_课程研究报告_v1.1.0.pdf)
-- [GitHub 发布审计](docs/stage7/github_release_audit.md)
-
 ### 复现方法
 
-依照 [独立安装及实验说明](docs/stage7/reproducibility.md) 安装。仅需离线验证时执行 `python experiments/wafer_sched/stage7/reproduce_saved.py`，不需要 API Key；真实 LLM 运行仅从项目根目录被忽略的 `.env` 加载配置，不读取旧进程环境。原测试及 PPO 只读推理命令见发布审计。
+依照 [独立安装及实验说明](docs/stage7/reproducibility.md) 安装。仅需离线验证时执行 `python experiments/wafer_sched/stage7/reproduce_saved.py`，不需要 API Key；真实 LLM 运行仅从项目根目录被忽略的 `.env` 加载配置，不读取旧进程环境。原测试及 PPO 只读推理命令见[发布审计](docs/stage7/github_release_audit.md)。
 
-v1.1.0 内容已整合至 `main`；正式版本快照及发布状态见 [GitHub Releases](https://github.com/yanq458-tech/WaferSched-Agent/releases/tag/v1.1.0)。v1.0.0 标签、原数学代码与历史模型保持不变。课程报告下载使用上方 18 页脱敏验收版本；旧报告仅保留于 Git 历史中。
+v1.1.0 内容已整合至 `main`；正式版本快照及发布状态见 [GitHub Releases](https://github.com/yanq458-tech/WaferSched-Agent/releases/tag/v1.1.0)。v1.0.0 标签、原数学代码与历史模型保持不变。
